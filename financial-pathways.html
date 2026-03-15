@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Financial Pathways | Elite Asset Capital</title>
+  <meta name="description" content="Global access to investment and planning solution areas through trusted institutional connectivity and strategic introductions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0A1F3D;
+      --deep-navy: #030F1C;
+      --charcoal: #1C1C1C;
+      --gold: #C6A75A;
+      --rich-gold: #D4B76A;
+      --white: #FFFFFF;
+      --cream: #FAF9F6;
+      --light-bg: #F5F4F0;
+      --border: #E8E6E1;
+    }
+
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    body { font-family: 'Inter', sans-serif; color: var(--charcoal); line-height: 1.85; background: var(--white); font-weight: 300; letter-spacing: 0.01em; overflow-x: hidden; }
+
+    h1, h2, h3, h4 { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 300; line-height: 1.1; letter-spacing: -0.03em; color: var(--navy); }
+    h1 { font-size: clamp(58px, 8.5vw, 102px); }
+    h2 { font-size: clamp(46px, 7vw, 78px); }
+    h3 { font-size: clamp(36px, 5.5vw, 56px); font-weight: 400; }
+    h4 { font-size: clamp(28px, 4.2vw, 42px); font-weight: 400; }
+
+    p { font-size: clamp(17px, 2vw, 21px); line-height: 1.95; color: #252525; margin-bottom: 1.75em; font-weight: 300; letter-spacing: 0.012em; }
+
+    /* ── HEADER ── */
+    .header { position: fixed; top: 0; left: 0; right: 0; z-index: 10000; padding: 32px 0; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .header.scrolled { background: rgba(3,15,28,0.99); backdrop-filter: blur(24px) saturate(200%); padding: 22px 0; box-shadow: 0 1px 0 rgba(250,249,246,0.06), 0 12px 50px rgba(0,0,0,0.2); }
+    .header-inner { max-width: 1800px; margin: 0 auto; padding: 0 120px; display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-family: 'Cormorant Garamond', serif; font-size: 32px; color: var(--cream); font-weight: 400; text-decoration: none; letter-spacing: 0.02em; transition: color 0.5s; }
+    .logo:hover { color: var(--rich-gold); }
+    .nav { display: flex; gap: 70px; align-items: center; }
+    .nav a { color: rgba(250,249,246,0.86); text-decoration: none; font-size: 13px; letter-spacing: 1.4px; font-weight: 400; transition: color 0.5s; position: relative; padding-bottom: 4px; }
+    .nav a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: linear-gradient(90deg, var(--gold), var(--rich-gold)); transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+    .nav a:hover, .nav a.active { color: var(--gold); }
+    .nav a:hover::after, .nav a.active::after { width: 100%; }
+
+    .btn { display: inline-block; padding: 20px 52px; border-radius: 1px; font-weight: 500; font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; text-decoration: none; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); font-family: 'Inter', sans-serif; position: relative; overflow: hidden; }
+    .btn-primary { background: linear-gradient(135deg, var(--gold) 0%, var(--rich-gold) 100%); color: var(--deep-navy); box-shadow: 0 10px 40px rgba(198,167,90,0.38); border: 1px solid rgba(212,183,106,0.35); }
+    .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent); transition: left 0.8s; }
+    .btn-primary:hover::before { left: 100%; }
+    .btn-primary:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(198,167,90,0.55); }
+    .btn-secondary { background: transparent; color: var(--cream); border: 1.5px solid rgba(250,249,246,0.22); }
+    .btn-secondary:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(198,167,90,0.2); }
+
+    /* ── HERO ── */
+    .hero { height: 100vh; min-height: 900px; background: url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=3000&q=100') center/cover fixed; display: flex; align-items: center; color: var(--cream); text-align: center; position: relative; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(140deg, rgba(3,15,28,0.96) 0%, rgba(10,31,61,0.92) 38%, rgba(28,28,28,0.90) 100%); z-index: 1; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 38% 42%, rgba(198,167,90,0.16) 0%, transparent 58%); z-index: 2; }
+    .hero-content { max-width: 1400px; margin: 0 auto; padding: 0 120px; position: relative; z-index: 3; animation: heroFadeIn 2s cubic-bezier(0.4, 0, 0.2, 1); }
+    @keyframes heroFadeIn { from { opacity: 0; transform: translateY(70px); } to { opacity: 1; transform: translateY(0); } }
+    .hero h1 { color: var(--cream); margin-bottom: 48px; font-weight: 300; letter-spacing: -0.04em; text-shadow: 0 6px 50px rgba(0,0,0,0.7); }
+    .hero-subtitle { font-size: clamp(21px, 3vw, 34px); margin-bottom: 65px; opacity: 0.95; line-height: 1.8; max-width: 1200px; margin-left: auto; margin-right: auto; font-weight: 300; letter-spacing: 0.015em; color: rgba(250,249,246,0.96); }
+    .hero-cta { display: flex; gap: 32px; justify-content: center; margin-bottom: 52px; flex-wrap: wrap; }
+    .trust-line { font-size: 10px; opacity: 0.68; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; }
+
+    section { padding: 200px 0; }
+    .container { max-width: 1600px; margin: 0 auto; padding: 0 120px; }
+    .section-header { text-align: center; max-width: 1200px; margin: 0 auto 140px; }
+    .section-eyebrow { font-size: 10px; letter-spacing: 4.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 36px; display: block; }
+    .section-header h2 { margin-bottom: 45px; }
+    .section-header p { font-size: clamp(20px, 2.6vw, 28px); color: #3A3A3A; line-height: 1.9; font-weight: 300; max-width: 1100px; margin: 0 auto; }
+
+    /* ── PATHWAY BLOCKS ── */
+    .pathway-block { display: grid; grid-template-columns: 1.15fr 1fr; gap: 140px; margin-bottom: 200px; align-items: center; }
+    .pathway-block:last-child { margin-bottom: 0; }
+    .pathway-block:nth-child(even) { direction: rtl; }
+    .pathway-block:nth-child(even) > * { direction: ltr; }
+    .pathway-image { height: 700px; border-radius: 1px; background-size: cover; background-position: center; box-shadow: 0 28px 100px rgba(0,0,0,0.16); position: relative; overflow: hidden; transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+    .pathway-image::before { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0%, rgba(3,15,28,0.18) 42%, rgba(3,15,28,0.48) 100%); transition: opacity 0.7s; z-index: 1; }
+    .pathway-image::after { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 50% 80%, rgba(198,167,90,0.12) 0%, transparent 60%); opacity: 0; transition: opacity 0.7s; z-index: 2; }
+    .pathway-block:hover .pathway-image { transform: scale(1.012) translateY(-8px); box-shadow: 0 40px 140px rgba(0,0,0,0.22); }
+    .pathway-block:hover .pathway-image::before { opacity: 0.7; }
+    .pathway-block:hover .pathway-image::after { opacity: 1; }
+    .pathway-number { font-family: 'Cormorant Garamond', serif; font-size: 16px; color: var(--gold); letter-spacing: 3.5px; margin-bottom: 32px; font-weight: 500; display: block; }
+    .pathway-content h3 { margin-bottom: 36px; letter-spacing: -0.025em; }
+    .pathway-list { list-style: none; margin: 38px 0; padding: 0; background: var(--cream); padding: 36px 42px; border-radius: 1px; border-left: 2px solid var(--gold); }
+    .pathway-list li { padding: 18px 0; border-bottom: 1px solid rgba(10,31,61,0.06); font-size: 19px; color: var(--navy); font-weight: 400; position: relative; padding-left: 28px; transition: all 0.4s; }
+    .pathway-list li:last-child { border-bottom: none; }
+    .pathway-list li::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 7px; height: 7px; background: linear-gradient(135deg, var(--gold), var(--rich-gold)); border-radius: 50%; transition: all 0.4s; }
+    .pathway-list li:hover { padding-left: 36px; color: var(--gold); }
+    .pathway-list li:hover::before { width: 9px; height: 9px; }
+
+    /* ── DARK SECTION ── */
+    .dark-section { background: var(--deep-navy); color: var(--cream); position: relative; overflow: hidden; }
+    .dark-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 22% 28%, rgba(198,167,90,0.09) 0%, transparent 48%), radial-gradient(circle at 78% 72%, rgba(198,167,90,0.06) 0%, transparent 42%); z-index: 1; }
+    .dark-section .container { position: relative; z-index: 2; }
+    .dark-section h2, .dark-section h3, .dark-section h4 { color: var(--cream); }
+    .dark-section p { color: rgba(250,249,246,0.86); }
+
+    /* ── CLIENTS & PILLARS ── */
+    .clients-grid, .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 80px; }
+    .client-card, .pillar { text-align: left; position: relative; padding-bottom: 40px; transition: all 0.5s; }
+    .client-card::after, .pillar::after { content: ''; position: absolute; bottom: 0; left: 0; width: 70px; height: 1.5px; background: linear-gradient(90deg, var(--gold), var(--rich-gold)); opacity: 0; transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+    .client-card:hover::after, .pillar:hover::after { opacity: 1; width: 120px; }
+    .client-card h4, .pillar h3 { font-size: 32px; margin-bottom: 22px; font-weight: 400; letter-spacing: -0.02em; }
+    .client-card p, .pillar p { font-size: 18px; line-height: 1.95; }
+    .pillar .subtitle { font-size: 12px; color: var(--gold); font-weight: 700; margin-bottom: 24px; letter-spacing: 1.8px; text-transform: uppercase; opacity: 0.96; display: block; }
+
+    /* ── PROCESS ── */
+    .process-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 70px; }
+    .step { padding: 52px 46px; border: 1px solid var(--border); position: relative; transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); background: var(--white); overflow: hidden; }
+    .step::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, var(--navy) 0%, var(--deep-navy) 100%); opacity: 0; transition: opacity 0.6s; }
+    .step:hover { transform: translateY(-10px); box-shadow: 0 30px 80px rgba(10,31,61,0.45); border-color: rgba(198,167,90,0.35); }
+    .step:hover::before { opacity: 1; }
+    .step-number { font-family: 'Cormorant Garamond', serif; font-size: 64px; font-weight: 300; color: rgba(198,167,90,0.2); line-height: 1; margin-bottom: 28px; display: block; position: relative; z-index: 1; transition: color 0.6s; }
+    .step:hover .step-number { color: rgba(198,167,90,0.5); }
+    .step h4 { font-size: 30px; margin-bottom: 24px; position: relative; z-index: 1; transition: color 0.6s; }
+    .step:hover h4 { color: var(--cream); }
+    .step p { font-size: 17px; color: #3A3A3A; line-height: 1.95; margin: 0; position: relative; z-index: 1; transition: color 0.6s; }
+    .step:hover p { color: rgba(250,249,246,0.75); }
+
+    /* ── IMAGE SECTION ── */
+    .image-section { min-height: 80vh; background: url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=3000&q=100') center/cover fixed; display: flex; align-items: center; text-align: center; color: var(--cream); position: relative; padding: 160px 0; }
+    .image-section::before { content: ''; position: absolute; inset: 0; background: linear-gradient(140deg, rgba(3,15,28,0.97) 0%, rgba(28,28,28,0.93) 100%); z-index: 1; }
+    .image-content { max-width: 1300px; margin: 0 auto; padding: 0 120px; position: relative; z-index: 2; }
+    .image-section h2 { color: var(--cream); margin-bottom: 48px; font-weight: 300; letter-spacing: -0.035em; }
+    .image-section p { font-size: clamp(21px, 2.8vw, 30px); margin-bottom: 60px; opacity: 0.93; line-height: 1.85; color: rgba(250,249,246,0.95); }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--light-bg); }
+    .cta-box { max-width: 1100px; margin: 0 auto; text-align: center; background: var(--white); padding: 100px 130px; border-radius: 1px; box-shadow: 0 24px 90px rgba(0,0,0,0.09); border: 1px solid var(--border); }
+    .cta-box h2 { font-size: clamp(48px, 6.5vw, 68px); margin-bottom: 35px; font-weight: 300; letter-spacing: -0.03em; }
+    .cta-box p { font-size: 21px; color: #3A3A3A; margin-bottom: 55px; line-height: 1.9; max-width: 900px; margin-left: auto; margin-right: auto; font-weight: 300; }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer { background: var(--white); }
+    .disclaimer-box { max-width: 1400px; margin: 0 auto; padding: 90px 120px; background: var(--cream); border-radius: 1px; border-left: 3px solid var(--gold); box-shadow: 0 16px 60px rgba(0,0,0,0.07); }
+    .disclaimer-box h3 { font-size: 44px; margin-bottom: 38px; font-weight: 400; letter-spacing: -0.025em; }
+    .disclaimer-box p { font-size: 20px; line-height: 2; margin: 0; color: #252525; }
+    .disclaimer-box strong { font-weight: 500; color: var(--navy); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--deep-navy); color: rgba(250,249,246,0.76); padding: 140px 0 55px; position: relative; overflow: hidden; }
+    footer::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 72% 32%, rgba(198,167,90,0.05) 0%, transparent 52%); }
+    .footer-inner { position: relative; z-index: 2; }
+    .footer-grid { display: grid; grid-template-columns: 3fr 1fr 1fr; gap: 120px; margin-bottom: 100px; }
+    .footer-brand { font-size: 38px; color: var(--cream); font-family: 'Cormorant Garamond', serif; margin-bottom: 32px; font-weight: 400; letter-spacing: 0.015em; }
+    .footer-tagline { font-size: 18px; line-height: 1.9; opacity: 0.84; font-style: italic; max-width: 500px; font-weight: 300; margin: 0; }
+    footer h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 36px; color: var(--gold); font-family: 'Inter', sans-serif; }
+    footer a { color: rgba(250,249,246,0.66); text-decoration: none; transition: all 0.5s; font-size: 17px; display: block; margin-bottom: 18px; font-weight: 300; }
+    footer a:hover { color: var(--gold); padding-left: 10px; }
+    .footer-location { font-size: 17px; line-height: 1.9; opacity: 0.73; margin-bottom: 10px; }
+    .footer-bottom { border-top: 1px solid rgba(250,249,246,0.06); padding-top: 50px; text-align: center; font-size: 14px; opacity: 0.52; line-height: 1.9; max-width: 1000px; margin: 0 auto; font-weight: 300; }
+
+    .fade-up { opacity: 0; transform: translateY(40px); transition: opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1), transform 0.9s cubic-bezier(0.4, 0, 0.2, 1); }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; flex-direction: column; gap: 6px; }
+    .menu-toggle span { display: block; width: 28px; height: 1px; background: var(--cream); }
+    .mobile-nav { display: none; position: fixed; inset: 0; background: rgba(3,15,28,0.99); z-index: 9999; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: 'Cormorant Garamond', serif; font-size: 42px; color: var(--cream); text-decoration: none; font-weight: 300; transition: color 0.3s; }
+    .mobile-nav a:hover { color: var(--gold); }
+    .mobile-nav-close { position: absolute; top: 36px; right: 52px; background: none; border: none; color: var(--cream); font-size: 32px; cursor: pointer; }
+
+    @media (max-width: 1400px) { .header-inner, .container, .hero-content, .image-content { padding-left: 80px; padding-right: 80px; } }
+    @media (max-width: 1200px) {
+      .pathway-block, .clients-grid, .pillars-grid, .process-grid, .footer-grid { grid-template-columns: 1fr; gap: 70px; }
+      .pathway-block:nth-child(even) { direction: ltr; }
+      .pathway-image { height: 550px; }
+    }
+    @media (max-width: 768px) {
+      .header-inner, .container, .hero-content, .image-content { padding-left: 35px; padding-right: 35px; }
+      .nav { display: none; } .menu-toggle { display: flex; }
+      section { padding: 140px 0; }
+      .hero, .image-section { background-attachment: scroll; min-height: 700px; }
+      .pathway-block { margin-bottom: 120px; }
+      .cta-box { padding: 70px 45px; } .disclaimer-box { padding: 60px 45px; }
+      .btn { padding: 18px 45px; font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mobile-nav" id="mobileNav">
+    <button class="mobile-nav-close" onclick="closeMobileNav()">✕</button>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Global Solutions</a>
+    <a href="financial-pathways.html">Financial Pathways</a>
+    <a href="contact.html">Contact</a>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Elite Asset Capital</a>
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="services.html">Global Solutions</a>
+        <a href="financial-pathways.html" class="active">Financial Pathways</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn btn-primary" style="padding: 16px 38px; font-size: 10px;">Book Consultation</a>
+      </nav>
+      <button class="menu-toggle" onclick="openMobileNav()"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Financial Pathways</h1>
+      <p class="hero-subtitle">Global access to investment and planning solution areas through trusted institutional connectivity and strategic introductions.</p>
+      <div class="hero-cta">
+        <a href="contact.html" class="btn btn-primary">Request Private Consultation</a>
+        <a href="#pathways" class="btn btn-secondary">Explore Solution Areas</a>
+      </div>
+      <p class="trust-line">Built around credibility, discretion, and international connectivity</p>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section>
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-eyebrow">Our Approach</span>
+        <h2>A Professional Gateway to Broader Financial Ecosystems</h2>
+        <p>Elite Asset Capital helps clients explore relevant solution areas through strategic introductions to regulated financial institutions and professional financial networks. The firm acts solely as an introducer, facilitating access and connectivity while maintaining clarity that it does not provide advice or manage client portfolios.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pathways -->
+  <section id="pathways" style="background: var(--light-bg); padding-top: 140px; padding-bottom: 140px;">
+    <div class="container">
+
+      <div class="pathway-block fade-up">
+        <div class="pathway-image" style="background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=2600&q=100');"></div>
+        <div class="pathway-content">
+          <span class="pathway-number">01</span>
+          <h3>Fixed Income Pathways</h3>
+          <ul class="pathway-list">
+            <li>Structured Notes</li>
+            <li>Bonds</li>
+            <li>Fixed Income Opportunities</li>
+          </ul>
+          <p>Clients seeking capital stability, income-oriented structures, or diversified fixed income access may explore these pathways through regulated institutions within our professional network.</p>
+          <p>Through strategic connectivity, we facilitate introductions to relevant institutional channels offering structured fixed income solutions aligned with individual risk profiles and income objectives.</p>
+        </div>
+      </div>
+
+      <div class="pathway-block fade-up">
+        <div class="pathway-image" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=2600&q=100');"></div>
+        <div class="pathway-content">
+          <span class="pathway-number">02</span>
+          <h3>Fund Access Pathways</h3>
+          <ul class="pathway-list">
+            <li>Mutual Funds</li>
+            <li>Managed Fund Access</li>
+            <li>Exchange Traded Funds (ETFs)</li>
+          </ul>
+          <p>Clients may explore diversified fund-based pathways across international markets through institutional connectivity. These areas provide access to professionally managed investment vehicles offered by relevant third-party institutions.</p>
+          <p>We facilitate introductions to platforms and institutions providing fund access, enabling clients to explore diversified investment pathways suited to their broader financial objectives.</p>
+        </div>
+      </div>
+
+      <div class="pathway-block fade-up">
+        <div class="pathway-image" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=2600&q=100');"></div>
+        <div class="pathway-content">
+          <span class="pathway-number">03</span>
+          <h3>Retirement Planning Pathways</h3>
+          <p>Some clients seek long-term financial structures designed to support retirement objectives. Elite Asset Capital helps facilitate access to relevant institutional pathways that address retirement planning considerations.</p>
+          <p>Through our professional network, clients gain introductions to regulated institutions and specialists offering retirement-focused solutions, enabling thoughtful long-term planning aligned with individual circumstances and goals.</p>
+        </div>
+      </div>
+
+      <div class="pathway-block fade-up">
+        <div class="pathway-image" style="background-image: url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=2600&q=100');"></div>
+        <div class="pathway-content">
+          <span class="pathway-number">04</span>
+          <h3>Estate Planning Pathways</h3>
+          <p>Clients may seek structured solutions focused on long-term wealth continuity, succession considerations, and intergenerational planning through regulated institutions and relevant professionals.</p>
+          <p>We facilitate connections with legal, tax, and financial specialists who provide estate planning guidance, enabling clients to explore pathways that address legacy objectives and family wealth transitions with appropriate institutional support.</p>
+        </div>
+      </div>
+
+      <div class="pathway-block fade-up">
+        <div class="pathway-image" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=2600&q=100');"></div>
+        <div class="pathway-content">
+          <span class="pathway-number">05</span>
+          <h3>Education Planning Pathways</h3>
+          <p>Some families explore long-term planning pathways designed to support future education goals through structured financial solutions available via relevant institutions.</p>
+          <p>Through strategic introductions, we connect clients with platforms and specialists offering education-focused planning structures, enabling families to explore pathways aligned with their educational funding objectives and timelines.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Clients -->
+  <section>
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-eyebrow">Our Clients</span>
+        <h2>Who Typically Explores These Pathways</h2>
+      </div>
+      <div class="clients-grid">
+        <div class="client-card fade-up">
+          <h4>Entrepreneurs</h4>
+          <p>Business founders building global enterprises who require sophisticated financial infrastructure and international connectivity beyond domestic markets.</p>
+        </div>
+        <div class="client-card fade-up">
+          <h4>Corporate Professionals</h4>
+          <p>Senior executives with international careers who benefit from coordinated financial relationships and strategic access across multiple jurisdictions.</p>
+        </div>
+        <div class="client-card fade-up">
+          <h4>International Investors</h4>
+          <p>Sophisticated investors pursuing institutional market access and exposure to global opportunities through regulated channels and professional networks.</p>
+        </div>
+        <div class="client-card fade-up">
+          <h4>Global Families</h4>
+          <p>Multi-jurisdictional families requiring integrated financial infrastructure, coordinated professional services, and long-term planning across borders.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars Dark -->
+  <section class="dark-section">
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-eyebrow">Our Value</span>
+        <h2>Why Clients Value This Approach</h2>
+      </div>
+      <div class="pillars-grid">
+        <div class="pillar fade-up">
+          <h3>Institutional Connectivity</h3>
+          <span class="subtitle">Established networks</span>
+          <p>Deep relationships with regulated financial institutions across global centers, providing clients with genuine access to institutional channels and professional platforms.</p>
+        </div>
+        <div class="pillar fade-up">
+          <h3>Global Perspective</h3>
+          <span class="subtitle">International outlook</span>
+          <p>Understanding of cross-border financial architecture and multi-jurisdictional structures, enabling clients to explore pathways beyond single-market limitations.</p>
+        </div>
+        <div class="pillar fade-up">
+          <h3>Structured Access</h3>
+          <span class="subtitle">Professional pathways</span>
+          <p>Methodical approach to facilitating introductions and coordinating relationships, ensuring clients engage with appropriate institutions through proper protocols.</p>
+        </div>
+        <div class="pillar fade-up">
+          <h3>Discreet Experience</h3>
+          <span class="subtitle">Confidential management</span>
+          <p>All engagements managed with strict confidentiality protocols aligned with private banking standards, ensuring discretion throughout the introduction process.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section>
+    <div class="container">
+      <div class="section-header fade-up">
+        <span class="section-eyebrow">The Process</span>
+        <h2>How the Engagement Process Works</h2>
+      </div>
+      <div class="process-grid">
+        <div class="step fade-up">
+          <span class="step-number">1</span>
+          <h4>Initial Consultation</h4>
+          <p>We begin with a confidential discussion to understand your objectives, circumstances, and the solution areas most relevant to your broader financial goals.</p>
+        </div>
+        <div class="step fade-up">
+          <span class="step-number">2</span>
+          <h4>Strategic Alignment</h4>
+          <p>Based on your profile and objectives, we identify appropriate institutions, platforms, and professionals within our network aligned with your requirements.</p>
+        </div>
+        <div class="step fade-up">
+          <span class="step-number">3</span>
+          <h4>Institutional Introduction</h4>
+          <p>We coordinate professional introductions to selected institutions and specialists with appropriate context, ensuring proper protocols and clear communication.</p>
+        </div>
+        <div class="step fade-up">
+          <span class="step-number">4</span>
+          <h4>Relationship Coordination</h4>
+          <p>Following introductions, we provide coordination support where appropriate, facilitating ongoing communication and ensuring relationship continuity.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Image Section -->
+  <div class="image-section">
+    <div class="image-content">
+      <h2>Connecting Clients to a Broader Financial World</h2>
+      <p>A refined access model built around trust, discretion, and international institutional connectivity.</p>
+      <a href="contact.html" class="btn btn-primary">Request Consultation</a>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-box fade-up">
+        <h2>Begin With a Private Conversation</h2>
+        <p>Schedule a confidential discussion to explore relevant solution areas and institutional pathways aligned with your broader financial objectives.</p>
+        <a href="contact.html" class="btn btn-primary">Book Private Consultation</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disclaimer -->
+  <section class="disclaimer">
+    <div class="container">
+      <div class="disclaimer-box fade-up">
+        <h3>Important Disclosure</h3>
+        <p><strong>Elite Asset Capital acts solely as an introducer connecting clients with regulated financial institutions.</strong> The firm does not provide investment advice, financial planning, or portfolio management services. Any applicable financial products, planning structures, or execution services are provided by relevant third-party institutions or professionals.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">Elite Asset Capital</div>
+          <p class="footer-tagline">Global access through trusted institutional connections.</p>
+        </div>
+        <div>
+          <h4>Navigation</h4>
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="services.html">Global Solutions</a>
+          <a href="financial-pathways.html">Financial Pathways</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p class="footer-location">Dubai, UAE</p>
+          <a href="contact.html">Request Consultation</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Elite Asset Capital. All rights reserved. Elite Asset Capital acts solely as an introducer and strategic connector. We do not provide investment advice, financial planning, or portfolio management services.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('scroll', () => { document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50); });
+    function openMobileNav() { document.getElementById('mobileNav').classList.add('open'); }
+    function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+    const observer = new IntersectionObserver((entries) => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.1 });
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    document.querySelectorAll('a[href^="#"]').forEach(a => { a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' }); }); });
+  </script>
+</body>
+</html>
